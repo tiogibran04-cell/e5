@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tio Gibran | Studio Penyiaran</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; color: #1f2937; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.editor-container { background: #ffffff; width: 90%; max-width: 700px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; overflow: hidden; display: flex; flex-direction: column; }
+.editor-header { background: #111827; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; color: #f9fafb; border-bottom: 3px solid #3b82f6; }
+.brand-name { font-weight: 600; font-size: 1.1rem; letter-spacing: 1px; }
+.status-badge { background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.toolbar { padding: 15px 30px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; display: flex; gap: 15px; }
+.btn-action { background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 8px; }
+.btn-action:hover { background: #2563eb; }
+.btn-action:disabled { background: #9ca3af; cursor: not-allowed; }
+.document-area { padding: 40px; min-height: 300px; background: #ffffff; }
+.doc-title { font-family: 'Merriweather', serif; font-size: 1.8rem; color: #111827; margin-bottom: 20px; }
+.script-box { border-left: 3px solid #e5e7eb; padding-left: 20px; margin-bottom: 20px; transition: all 0.3s; }
+.script-box.reviewed { border-left-color: #10b981; background: #f0fdf4; padding: 15px 20px; border-radius: 0 8px 8px 0; }
+.script-text { font-family: 'Merriweather', serif; font-size: 1.1rem; line-height: 1.8; color: #374151; }
+.added-element { color: #2563eb; font-weight: 600; margin-top: 15px; padding: 15px; background: #eff6ff; border-radius: 6px; border: 1px dashed #93c5fd; animation: fadeIn 0.5s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #111827; color: white; padding: 12px 25px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="editor-container">
+    <div class="editor-header">
+        <div class="brand-name">Tio Gibran | Studio Penyiaran</div>
+        <div class="status-badge" id="statusBadge">Draf Skrip</div>
+    </div>
+
+    <div class="toolbar">
+        <button class="btn-action" id="btnReview">
+            <span>📝</span> Masukkan Semakan & Elemen
+        </button>
+    </div>
+
+    <div class="document-area" id="docArea">
+        <h1 class="doc-title">Skrip Penyiaran Dakwah Digital</h1>
+        
+        <div id="first-div" class="script-box">
+            <p class="script-text">Kandungan digital hari ini memerlukan pendekatan yang lebih segar agar mesej dapat diterima oleh generasi muda dengan baik.</p>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toastMsg">Sistem DOM berjaya dikemas kini!</div>
+
+<script>
+const btnReview = document.getElementById('btnReview');
+const firstDiv = document.getElementById('first-div');
+const statusBadge = document.getElementById('statusBadge');
+const toastMsg = document.getElementById('toastMsg');
+
+btnReview.addEventListener('click', () => {
+    const commentNode = document.createComment("Contoh pembuatan comment node");
+    
+    firstDiv.parentNode.insertBefore(commentNode, firstDiv);
+
+    const newElement = document.createElement('div');
+    newElement.textContent = "Contoh penambahan element";
+    newElement.className = "added-element script-text";
+    
+    firstDiv.appendChild(newElement);
+
+    firstDiv.classList.add('reviewed');
+    statusBadge.textContent = "Telah Disemak";
+    statusBadge.style.background = "rgba(16, 185, 129, 0.2)";
+    statusBadge.style.color = "#10b981";
+    
+    btnReview.disabled = true;
+    btnReview.innerHTML = '<span>✓</span> Semakan Selesai';
+
+    toastMsg.classList.add('show');
+    setTimeout(() => {
+        toastMsg.classList.remove('show');
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
